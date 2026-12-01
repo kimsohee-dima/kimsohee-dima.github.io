@@ -1,0 +1,8 @@
+# Student Works — 이 파일(works.txt)에 작품을 한 블록씩 적습니다. 빈 줄로 블록을 나눕니다.
+# '#'으로 시작하는 줄은 무시됩니다. 최신 작품을 위에 둡니다.
+
+title: Before the Dress
+course: AI-Based Digital Design
+year: 2026
+video: https://youtu.be/2Ws6wCRZoXo
+note: The Front Row: Three Perspectives on Fashion Beyond the Runway · DIMA Fashion Media Exhibition 2026

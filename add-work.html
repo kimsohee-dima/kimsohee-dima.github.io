@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex, nofollow">
+<title>Student Works · 작품 추가 도우미</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;500&display=swap">
+<style>
+@font-face{font-family:'S-Core Dream';font-weight:300;src:local('S-Core Dream 3 Light'),local('SCDream3'),url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-3Light.woff') format('woff');font-display:swap}
+@font-face{font-family:'S-Core Dream';font-weight:500;src:local('S-Core Dream 5 Medium'),local('SCDream5'),url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-5Medium.woff') format('woff');font-display:swap}
+:root{--ink:#141426;--ink2:#1B1B32;--ink3:#2F2F48;--band:#A61C64;--pink:#D1047C;--hot:#FF5EBC;--peri:#7578FF;--peri2:#B4B6FF;--fg:#F5F5FA;--mute:#B8B8CD;--line:#34345A;--en:'Bebas Neue','Arial Narrow',sans-serif;--ko:'S-Core Dream','Noto Sans KR','Apple SD Gothic Neo',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--ko);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+.band{background:var(--band);padding:22px 24px;border-bottom:3px solid var(--peri)}
+.band .in{max-width:1080px;margin:0 auto;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.band h1{margin:0;font-family:var(--en);font-weight:400;font-size:40px;letter-spacing:1.5px;line-height:1;text-transform:uppercase}
+.band h1 em{font-style:normal;color:#FFB3DC}
+.band .t{font-family:var(--en);font-size:18px;letter-spacing:3px;color:#F3C6E0;text-transform:uppercase}
+main{max-width:1080px;margin:0 auto;padding:28px 24px 80px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.panel{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.panel h2{margin:0 0 14px;font-family:var(--en);font-weight:400;font-size:26px;letter-spacing:2px;color:var(--peri2);text-transform:uppercase}
+.panel h2 .no{color:var(--hot);margin-right:10px}
+p,li{text-align:justify;word-break:keep-all;margin:0 0 10px;font-size:15.5px}
+ol{padding-left:22px;margin:0}
+label{display:block;margin:14px 0 6px;font-family:var(--en);font-size:16px;letter-spacing:2.5px;color:var(--peri2);text-transform:uppercase}
+label small{font-family:var(--ko);font-size:13px;letter-spacing:0;color:var(--mute);text-transform:none;margin-left:8px}
+input,textarea,select{width:100%;background:var(--ink);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-family:var(--ko);font-size:15.5px;font-weight:300;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--peri)}
+textarea{min-height:120px;resize:vertical;line-height:1.6}
+#out{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;min-height:210px;white-space:pre}
+.hint{font-size:13.5px;color:var(--mute);margin:6px 0 0;line-height:1.6}
+.hint b{font-weight:500;color:var(--fg)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;font-family:var(--en);font-size:17px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;color:var(--fg);background:var(--ink3);border:1px solid var(--peri);border-radius:10px;padding:10px 16px;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--peri)}
+.btn.p{background:var(--pink);border-color:var(--pink)}
+.btn.p:hover{background:var(--hot)}
+.det{margin-top:8px;font-family:var(--en);font-size:15px;letter-spacing:2px;color:var(--hot);text-transform:uppercase;min-height:22px}
+.ok{color:#7FE6D2}
+.step{display:grid;grid-template-columns:34px 1fr;gap:10px;margin:0 0 12px}
+.step .n{font-family:var(--en);font-size:28px;line-height:1;color:var(--hot)}
+.step p{margin:0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--peri2)}
+.foot{max-width:1080px;margin:0 auto;padding:0 24px 40px;font-family:var(--en);font-size:14px;letter-spacing:3px;color:var(--mute);text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="band"><div class="in"><h1>Student <em>Works</em></h1><span class="t">작품 추가 도우미 · kimsohee-dima.github.io</span></div></div>
+<main>
+<section class="panel">
+  <h2><span class="no">01</span>작품 정보 입력</h2>
+  <label for="title">제목</label>
+  <input id="title" placeholder="예: 2026 Collection Styling Show — Sheer, Saturate, Sediment">
+  <div class="row">
+    <div>
+      <label for="course">과목</label>
+      <select id="course">
+        <option value="">선택</option>
+        <option>Collection Styling</option>
+        <option>Fashion Styling</option>
+        <option>AI-Based Digital Design</option>
+        <option>AI-Based 3D Virtual Design</option>
+        <option>Fashion Technology</option>
+        <option>Contemporary Fashion Design</option>
+        <option>3D CLO</option>
+        <option>Digital Flat Sketch</option>
+        <option>Idea Generation</option>
+        <option value="__etc">직접 입력</option>
+      </select>
+      <input id="course2" placeholder="과목명 직접 입력" style="display:none;margin-top:8px">
+    </div>
+    <div>
+      <label for="year">연도</label>
+      <input id="year" inputmode="numeric" placeholder="2026">
+    </div>
+  </div>
+  <label for="students">학생 <small>쉼표로 구분, 비워도 됨</small></label>
+  <input id="students" placeholder="예: 김예원, 이서연, 박지민 또는 3학년 전체">
+  <label for="video">영상 <small>Google Drive·YouTube 링크 또는 저장소에 올린 파일 이름</small></label>
+  <input id="video" placeholder="예: https://drive.google.com/file/d/…/view  또는  show2026.mp4">
+  <div class="det" id="det"></div>
+  <label for="poster">썸네일 이미지 <small>선택 · 저장소에 올린 jpg/png 이름 또는 이미지 주소</small></label>
+  <input id="poster" placeholder="예: show2026.jpg (비우면 Drive·YouTube는 자동 썸네일)">
+  <label for="note">설명 <small>선택 · 한 줄</small></label>
+  <input id="note" placeholder="예: 3학년 컬렉션스타일링 수업 결과 패션쇼 영상">
+
+  <h2 style="margin-top:26px"><span class="no">02</span>works.txt에 붙여 넣을 내용</h2>
+  <textarea id="out" readonly spellcheck="false"></textarea>
+  <div class="btns">
+    <button type="button" class="btn p" id="copy">복사하기</button>
+    <a class="btn" href="https://github.com/kimsohee-dima/kimsohee-dima.github.io/edit/main/works.txt" target="_blank" rel="noopener">works.txt 열어서 붙여넣기 ↗</a>
+    <a class="btn" href="https://github.com/kimsohee-dima/kimsohee-dima.github.io/upload/main" target="_blank" rel="noopener">파일 올리기 ↗</a>
+  </div>
+  <p class="hint">works.txt 편집 화면에서 맨 아래(또는 맨 위, 먼저 보이게 하려면)에 빈 줄을 하나 띄우고 붙여 넣은 뒤 초록색 <b>Commit changes</b>를 누르면 1~2분 뒤 사이트에 나타납니다. 블록과 블록 사이는 반드시 빈 줄로 띄웁니다.</p>
+</section>
+
+<section class="panel">
+  <h2>순서</h2>
+  <div class="step"><span class="n">1</span><p>영상을 <b>Google Drive</b>에 올립니다. 용량 제한이 없고 긴 영상도 그대로 재생됩니다. 올린 파일에서 마우스 오른쪽 → 공유 → 일반 액세스를 <b>링크가 있는 모든 사용자</b>로 바꾸고 <b>링크 복사</b>를 누릅니다.</p></div>
+  <div class="step"><span class="n">2</span><p>복사한 링크를 왼쪽 "영상" 칸에 붙여 넣습니다. YouTube 주소도 됩니다. 25MB 이하의 짧은 영상이나 썸네일 이미지는 "파일 올리기"로 저장소에 직접 올리고 파일 이름만 적어도 됩니다(파일 이름은 영문·숫자로).</p></div>
+  <div class="step"><span class="n">3</span><p>제목·과목·연도·학생을 채우면 아래에 붙여 넣을 내용이 자동으로 만들어집니다. "복사하기" → "works.txt 열어서 붙여넣기" → 붙여 넣고 Commit changes.</p></div>
+  <h2 style="margin-top:22px">참고</h2>
+  <p>썸네일은 Drive·YouTube 영상이면 자동으로 가져옵니다. 직접 올린 영상 파일은 첫 장면이 썸네일이 되고, 더 좋은 장면을 쓰려면 1280×720 크기의 jpg를 올려 "썸네일 이미지" 칸에 이름을 적습니다.</p>
+  <p>작품을 지우려면 works.txt에서 해당 블록을 지우거나 각 줄 앞에 <code>#</code>을 붙입니다. 순서는 works.txt에 적힌 순서 그대로 보이므로 최신 작품을 위에 둡니다.</p>
+  <p>영상 파일을 한 번에 여러 개 올리거나 용량을 줄여야 할 때는 Claude에게 파일을 보내면 정리해 드립니다.</p>
+</section>
+</main>
+<div class="foot">Sohee Kim · DIMA · 이 페이지는 본인용 도구이며 홈페이지에서 연결되지 않습니다</div>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var f=['title','course','course2','year','students','video','poster','note'].map($);
+  $('year').value=new Date().getFullYear();
+  $('course').addEventListener('change',function(){$('course2').style.display=this.value==='__etc'?'block':'none';build();});
+  function detect(v){
+    if(!v)return '';
+    if(/youtu\.?be/.test(v))return 'YouTube 링크로 인식';
+    if(/drive\.google\.com\/(file\/d\/|open\?id=|uc\?id=)/.test(v))return 'Google Drive 링크로 인식';
+    if(/drive\.google\.com/.test(v))return '주의: Drive 폴더 링크가 아니라 영상 파일의 링크를 넣으세요';
+    if(/vimeo\.com/.test(v))return 'Vimeo 링크로 인식';
+    if(/^https?:\/\//.test(v))return '주의: 알 수 없는 주소입니다. Drive·YouTube 링크나 저장소 파일 이름을 넣으세요';
+    if(/\.(mp4|webm|mov|m4v)$/i.test(v))return '저장소 파일로 인식 (파일 올리기로 같은 이름의 파일을 올려야 합니다)';
+    return '주의: 영상 파일 이름은 .mp4로 끝나야 합니다';
+  }
+  function build(){
+    var course=$('course').value==='__etc'?$('course2').value.trim():$('course').value;
+    var lines=[];
+    var t=$('title').value.trim(); if(t)lines.push('title: '+t);
+    if(course)lines.push('course: '+course);
+    var y=$('year').value.trim(); if(y)lines.push('year: '+y);
+    var s=$('students').value.trim(); if(s)lines.push('students: '+s);
+    var v=$('video').value.trim(); if(v)lines.push('video: '+v);
+    var p=$('poster').value.trim(); if(p)lines.push('poster: '+p);
+    var n=$('note').value.trim(); if(n)lines.push('note: '+n);
+    $('out').value=lines.length?'\n'+lines.join('\n')+'\n':'';
+    var d=detect(v);$('det').textContent=d;$('det').className='det'+(/인식/.test(d)&&!/주의/.test(d)?' ok':'');
+  }
+  f.forEach(function(el){el.addEventListener('input',build);});
+  $('copy').addEventListener('click',function(){
+    var ta=$('out');if(!ta.value.trim()){alert('제목과 영상을 먼저 입력하세요.');return;}
+    var done=function(){var b=$('copy'),o=b.textContent;b.textContent='복사됨';setTimeout(function(){b.textContent=o;},1400);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done,function(){ta.select();document.execCommand('copy');done();});}
+    else{ta.select();document.execCommand('copy');done();}
+  });
+  build();
+})();
+</script>
+</body>
+</html>
