@@ -431,16 +431,23 @@ footer .dl:hover{background:var(--peri);color:#fff}
 #kotip .kv{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:var(--peri2);word-break:keep-all}
 @media print{#kotip{display:none}}
 </style>
-<style id="v4-band">
-/* ---- fixed menu band on top; the page keeps scrolling ---- */
-:root{--nav:60px}
-html.withnav .cover{padding-top:var(--nav)}
-html.withnav .cover .menu{display:none}
-html.withnav .band{top:var(--nav)}
-html.withnav .sec{scroll-margin-top:var(--nav)}
-html.withnav #search.on{top:calc(var(--nav) + 12px)}
+<style id="v3-paged">
+/* ---- paged navigation: one section at a time ---- */
+html.paged main .sec{display:none}
+html.paged main .sec.show{display:block;animation:pgin .55s cubic-bezier(.2,.7,.2,1) both}
+html.paged main .sec[hidden]{display:none!important}
+html.paged .cover.off{display:none}
+html.paged .cover:not(.off){animation:pgfade .5s ease both}
+@keyframes pgin{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes pgfade{from{opacity:0}to{opacity:1}}
+html.paged.in-sec main{padding-top:60px}
+html.paged.in-sec .band{top:60px}
+#topnav{position:fixed;left:0;right:0;top:0;height:60px;z-index:35;display:none;align-items:center;gap:18px;padding:0 var(--gut);background:rgba(20,20,38,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(180,182,255,.28)}
+html.paged #topnav{display:flex}
+html.paged .cover{padding-top:60px}
+html.paged .cover .menu,html.paged .cover .cue{display:none}
+html.paged #search.on{top:72px}
 #search:not(.on){pointer-events:none}
-#topnav{position:fixed;left:0;right:0;top:0;height:var(--nav);z-index:35;display:flex;align-items:center;gap:18px;padding:0 var(--gut);background:rgba(20,20,38,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(180,182,255,.28)}
 #topnav .tn-home{font-family:var(--en);font-weight:400;font-size:28px;letter-spacing:2px;color:#fff;text-decoration:none;text-transform:uppercase;white-space:nowrap;line-height:1}
 #topnav .tn-home em{font-style:normal;color:var(--rose)}
 #topnav .tn-home small{display:inline-block;margin-left:12px;font-size:14px;letter-spacing:3px;color:var(--peri2);opacity:.85}
@@ -456,20 +463,28 @@ html.withnav #search.on{top:calc(var(--nav) + 12px)}
 @media(max-width:1180px){#topnav .tn-links a{font-size:19px;padding:8px 8px 6px}#topnav .tn-links a .no{display:none}}
 @media(max-width:900px){#topnav{padding:0 24px;gap:12px}#topnav .tn-links a{font-size:17px;padding:8px 6px 6px}#topnav .tn-next{display:none}}
 @media(max-width:720px){
- :root{--nav:54px}
- #topnav{padding:0 16px;gap:10px}
+ #topnav{padding:0 16px;gap:10px;height:54px}
  #topnav .tn-home small{display:none}
  #topnav .tn-home{font-size:24px}
  #topnav .tn-links a{font-size:18px;padding:7px 8px 5px}
  #topnav .tn-links a .no{display:none}
  #topnav .tn-next{display:none}
+ html.paged.in-sec main{padding-top:54px}
+ html.paged.in-sec .band{top:54px}
+ html.paged .cover{padding-top:54px}
 }
-@media print{#topnav{display:none!important}html.withnav .cover{padding-top:0}html.withnav .cover .menu{display:block}}
+/* search shows every section at once; closing the search returns to the page */
+html.paged.srch main .sec{display:block;animation:none}
+html.paged.srch .cover{display:none}
+html.paged.srch #topnav{display:flex}
+html.paged.srch main{padding-top:60px}
+html.paged.srch .band{top:60px}
+@media print{html.paged main .sec{display:block!important;animation:none!important}html.paged .cover.off{display:flex!important}#topnav{display:none!important}html.paged.in-sec main{padding-top:0}html.paged .cover{padding-top:0}html.paged .cover .menu{display:block}}
 </style>
 </head>
 <body>
 <div id="bar"></div>
-<nav id="topnav" aria-label="Sections"></nav>
+<nav id="topnav" aria-label="Pages"></nav>
 <div id="search" role="search"><span class="sl">Search</span><input id="q" type="search" placeholder="Keyword or year — e.g. Baekje, jogakbo, 2018" autocomplete="off"><button type="button" id="sClear">Close · Esc</button></div>
 
 <header class="cover" id="top">
@@ -521,7 +536,7 @@ html.withnav #search.on{top:calc(var(--nav) + 12px)}
       <nav class="menu" aria-label="Sections"><div class="ml">Index</div><ul><li class="a"><a class="m" href="#cv-education" data-i="0"><span class="no">01</span><span class="lb">Education</span></a></li><li class="a"><a class="m" href="#cv-experience" data-i="1"><span class="no">02</span><span class="lb">Professional Experience</span></a></li><li class="a"><a class="m" href="#cv-research" data-i="2"><span class="no">03</span><span class="lb">Research</span></a></li><li class="a"><a class="m" href="#cv-exhibitions" data-i="3"><span class="no">04</span><span class="lb">Exhibitions &amp; Projects</span></a></li><li class="a"><a class="m" href="#cv-courses" data-i="4"><span class="no">05</span><span class="lb">Courses Taught</span></a></li><li class="a" id="mi-works"><a class="m" href="#cv-works" data-i="5"><span class="no">06</span><span class="lb">Student Works</span></a></li></ul></nav>
     </div>
   </div>
-  <div class="cue">Scroll · ← → sections · G index · / search</div>
+  <div class="cue">Choose a section · ← → next page · G index · / search</div>
 </header>
 <main>
 <section class="sec" id="cv-education" data-title="Education">
@@ -586,7 +601,7 @@ note: Fashion film · Final Project, AI-Based Digital Design (2026-2)
 <script>
 (function(){
  var d=document,root=d.documentElement;
- root.classList.add('js');root.classList.add('withnav');
+ root.classList.add('js');root.classList.add('paged');var PAGED=true;
  var cover=d.getElementById('top');
  var secs=[].slice.call(d.querySelectorAll('.sec'));
  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -714,51 +729,66 @@ note: Fashion film · Final Project, AI-Based Digital Design (2026-2)
  function update(){
    ticking=false;
    var h=root.scrollHeight-window.innerHeight;bar.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+   if(PAGED)return;
    var line=window.scrollY+window.innerHeight*0.35,c=-1;
    for(var i=0;i<secs.length;i++){if(secs[i].offsetTop<=line)c=i;}
-   if(c!==cur){cur=c;ov.forEach(function(b,i){b.classList.toggle('cur',i===c);});navCur(c);}
+   if(c!==cur){cur=c;ov.forEach(function(b,i){b.classList.toggle('cur',i===c);});}
  }
  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
  window.addEventListener('resize',update);update();
 
- // ---- menu band ----
+ // ---- paged mode: the cover is the index; a section opens as its own page ----
  var SHORT={'cv-education':'Education','cv-experience':'Experience','cv-research':'Research','cv-exhibitions':'Exhibitions','cv-courses':'Courses','cv-works':'Student Works'};
- var tn=d.getElementById('topnav');
- function navH(){return tn?tn.offsetHeight:0;}
+ var tn=d.getElementById('topnav'),shown=-1;
  function slug(id){return id==='cv-works'?'student-works':id.replace(/^cv-/,'');}
  function unslug(h){return h==='student-works'?'cv-works':'cv-'+h;}
  function buildNav(){
    if(!tn)return;
    var h='<a class="tn-home" href="#top">Kim <em>Sohee</em><small>DIMA · Fashion Styling</small></a><div class="tn-links">';
-   secs.forEach(function(s,i){h+='<a href="#'+slug(s.id)+'" data-i="'+i+'"><span class="no">'+('0'+(i+1)).slice(-2)+'</span>'+(SHORT[s.id]||s.dataset.title||'')+'</a>';});
-   h+='</div><button type="button" class="tn-next" title="Next section (→)">Next →</button>';
+   secs.forEach(function(s,i){h+='<a href="#'+slug(s.id)+'" data-i="'+i+'"'+(i===shown?' class="cur"':'')+'><span class="no">'+('0'+(i+1)).slice(-2)+'</span>'+(SHORT[s.id]||s.dataset.title||'')+'</a>';});
+   h+='</div><button type="button" class="tn-next" title="Next page (→)">Next →</button>';
    tn.innerHTML=h;
-   tn.querySelector('.tn-home').addEventListener('click',function(e){e.preventDefault();go(-1);});
-   tn.querySelectorAll('.tn-links a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(+a.dataset.i);});});
-   tn.querySelector('.tn-next').addEventListener('click',function(){go(cur+1);});
-   navCur(cur);
+   tn.querySelector('.tn-home').addEventListener('click',function(e){e.preventDefault();show(-1,true);});
+   tn.querySelectorAll('.tn-links a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(+a.dataset.i,true);});});
+   tn.querySelector('.tn-next').addEventListener('click',function(){show(shown+1,true);});
  }
- function navCur(i){
-   if(!tn)return;
-   var ca=null;tn.querySelectorAll('.tn-links a').forEach(function(a){var on=+a.dataset.i===i;a.classList.toggle('cur',on);if(on)ca=a;});
-   if(ca){var L=tn.querySelector('.tn-links');L.scrollLeft=Math.max(0,ca.offsetLeft-(L.clientWidth-ca.offsetWidth)/2);}
-   var nx=tn.querySelector('.tn-next');if(nx)nx.style.visibility=i>=secs.length-1?'hidden':'';
+ function replay(s){
+   s.classList.remove('active');void s.offsetWidth;s.classList.add('active');
+   if(hasIO){s.querySelectorAll('.a').forEach(function(el){el.classList.remove('on');el.style.removeProperty('--dl');io2.observe(el);});}
  }
- function setHash(i){var url=i<0?location.pathname+location.search:'#'+slug(secs[i].id);if(location.hash!==(i<0?'':'#'+slug(secs[i].id)))history.replaceState(null,'',url);}
- function route(h){
-   h=(h||'').replace(/^#/,'');if(!h||h==='top'){return;}
-   var el=d.getElementById(unslug(h))||d.getElementById(h);if(!el)return;
-   var sec=el.classList.contains('sec')?el:el.closest('.sec');
-   if(el===sec){var i=secs.indexOf(sec);if(i>=0)go(i,true);}else{goA(el.id);}
+ function show(i,push){
+   i=Math.max(-1,Math.min(secs.length-1,i));
+   if(i===shown&&push!==false){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return;}
+   d.querySelectorAll('main .sec').forEach(function(s){var on=secs[i]===s;if(on&&!s.classList.contains('show')){s.classList.add('show');replay(s);}else if(!on)s.classList.remove('show');});
+   root.classList.toggle('in-sec',i>=0);
+   cover.classList.toggle('off',i>=0);
+   shown=i;cur=i;
+   ov.forEach(function(b,j){b.classList.toggle('cur',j===i);});
+   if(tn){tn.querySelectorAll('.tn-links a').forEach(function(a){a.classList.toggle('cur',+a.dataset.i===i);});var ca=tn.querySelector('.tn-links a.cur');if(ca){var L=tn.querySelector('.tn-links');L.scrollLeft=Math.max(0,ca.offsetLeft-(L.clientWidth-ca.offsetWidth)/2);}}
+   var nx=tn&&tn.querySelector('.tn-next');if(nx)nx.style.visibility=i>=secs.length-1?'hidden':'';
+   window.scrollTo(0,0);
+   if(push!==false){var url=i<0?location.pathname+location.search:'#'+slug(secs[i].id);if(push==='replace')history.replaceState(null,'',url);else if(location.hash!==(i<0?'':'#'+slug(secs[i].id)))history.pushState(null,'',url);}
+   if(i<0&&cover.classList.contains('active')){cover.classList.remove('active');void cover.offsetWidth;cover.classList.add('active');}
+   update();
  }
- window.addEventListener('hashchange',function(){route(location.hash);});
+ function route(h,push){
+   h=(h||'').replace(/^#/,'');
+   if(!h||h==='top'){show(-1,push);return;}
+   var el=d.getElementById(unslug(h))||d.getElementById(h);if(!el){show(-1,push);return;}
+   var s=el.classList.contains('sec')?el:el.closest('.sec');
+   var i=secs.indexOf(s);if(i<0){show(-1,push);return;}
+   if(i!==shown)show(i,push);else if(push!==false&&el!==s&&location.hash!=='#'+h)history.pushState(null,'','#'+h);
+   if(el!==s){requestAnimationFrame(function(){var band=s.querySelector('.band');var y=el.getBoundingClientRect().top+window.scrollY-((band?band.offsetHeight:92)+(tn?tn.offsetHeight:0)+18);window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});});}
+ }
+ window.addEventListener('popstate',function(){route(location.hash,false);});
+ window.addEventListener('hashchange',function(){route(location.hash,false);});
  if('scrollRestoration' in history)history.scrollRestoration='manual';
 
  // navigation
- function go(i,instant){i=Math.max(-1,Math.min(secs.length-1,i));var el=i<0?cover:secs[i];var y=i<0?0:el.offsetTop-navH();window.scrollTo({top:Math.max(0,y),behavior:(reduce||instant)?'auto':'smooth'});setHash(i);}
+ function go(i){show(i,true);}
  var grid=d.getElementById('overview');
  function toggleGrid(on){if(on===undefined)on=!grid.classList.contains('on');grid.classList.toggle('on',on);if(on){closeSearch(false);var b=grid.querySelector('.oi.cur .main')||grid.querySelector('.oi .main');if(b)b.focus();}}
- function goA(id){var el=d.getElementById(id);if(!el)return;var band=el.closest('.sec').querySelector('.band');var y=el.getBoundingClientRect().top+window.scrollY-((band?band.offsetHeight:92)+navH()+18);window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});}
+ function goA(id){route(id,true);}
  d.querySelectorAll('#overview .main').forEach(function(b){b.addEventListener('click',function(){toggleGrid(false);go(+b.dataset.i);});});
  d.querySelectorAll('#overview [data-a]').forEach(function(b){b.addEventListener('click',function(){toggleGrid(false);goA(b.dataset.a);});});
  d.querySelectorAll('.menu a.m').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(+a.dataset.i);});});
@@ -777,6 +807,7 @@ note: Fashion film · Final Project, AI-Based Digital Design (2026-2)
  allRows().forEach(function(r){r.dataset.s=(r.textContent||'').toLowerCase().replace(/\s+/g,' ');});
  function filter(){
    var q=si.value.trim().toLowerCase();
+   root.classList.toggle('srch',!!q);if(!q)window.scrollTo(0,0);
    allRows().forEach(function(r){var hit=!q||r.dataset.s.indexOf(q)>-1;r.classList.toggle('off',!hit);r.classList.remove('hit');if(hit&&q){void r.offsetWidth;r.classList.add('hit');}});
    d.querySelectorAll('.sub2').forEach(function(h){var tl=h.nextElementSibling;var any=tl&&tl.querySelector('.row:not(.off)');h.classList.toggle('off',!!q&&!any);});
    d.querySelectorAll('.grp').forEach(function(g){var any=g.querySelector('.row:not(.off)');g.classList.toggle('off',!!q&&!any);});
@@ -874,7 +905,7 @@ note: Fashion film · Final Project, AI-Based Digital Design (2026-2)
    else if(k==='End'){e.preventDefault();go(secs.length-1);}
    else if(k==='f'||k==='F'){e.preventDefault();fullscreen();}
  });
- buildNav();if(location.hash){route(location.hash);window.addEventListener('load',function(){route(location.hash);});}
+ buildNav();route(location.hash,'replace');var fixTop=function(){if(shown>=0&&window.scrollY>0&&window.scrollY<=120)window.scrollTo(0,0);};window.addEventListener('load',fixTop);setTimeout(fixTop,80);setTimeout(fixTop,500);
 })();
 </script>
 
