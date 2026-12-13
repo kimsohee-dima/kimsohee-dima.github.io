@@ -431,9 +431,45 @@ footer .dl:hover{background:var(--peri);color:#fff}
 #kotip .kv{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:var(--peri2);word-break:keep-all}
 @media print{#kotip{display:none}}
 </style>
+<style id="v4-band">
+/* ---- fixed menu band on top; the page keeps scrolling ---- */
+:root{--nav:60px}
+html.withnav .cover{padding-top:var(--nav)}
+html.withnav .cover .menu{display:none}
+html.withnav .band{top:var(--nav)}
+html.withnav .sec{scroll-margin-top:var(--nav)}
+html.withnav #search.on{top:calc(var(--nav) + 12px)}
+#search:not(.on){pointer-events:none}
+#topnav{position:fixed;left:0;right:0;top:0;height:var(--nav);z-index:35;display:flex;align-items:center;gap:18px;padding:0 var(--gut);background:rgba(20,20,38,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(180,182,255,.28)}
+#topnav .tn-home{font-family:var(--en);font-weight:400;font-size:28px;letter-spacing:2px;color:#fff;text-decoration:none;text-transform:uppercase;white-space:nowrap;line-height:1}
+#topnav .tn-home em{font-style:normal;color:var(--rose)}
+#topnav .tn-home small{display:inline-block;margin-left:12px;font-size:14px;letter-spacing:3px;color:var(--peri2);opacity:.85}
+#topnav .tn-links{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+#topnav .tn-links::-webkit-scrollbar{display:none}
+#topnav .tn-links a{font-family:var(--en);font-weight:400;font-size:22px;letter-spacing:2px;color:var(--peri2);text-decoration:none;padding:8px 11px 6px;white-space:nowrap;text-transform:uppercase;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;line-height:1}
+#topnav .tn-links a .no{color:var(--pink);margin-right:6px;font-size:15px;letter-spacing:1px}
+#topnav .tn-links a:hover,#topnav .tn-links a:focus-visible{color:#fff;outline:none}
+#topnav .tn-links a.cur{color:#fff;border-bottom-color:var(--pink)}
+#topnav .tn-next{margin-left:8px;font-family:var(--en);font-size:20px;letter-spacing:2px;color:var(--fg);background:rgba(209,4,124,.18);border:1px solid var(--pink);border-radius:8px;padding:6px 12px 5px;cursor:pointer;white-space:nowrap;line-height:1}
+#topnav .tn-next:hover{background:var(--pink)}
+@media(max-width:1500px){#topnav .tn-home small{display:none}}
+@media(max-width:1180px){#topnav .tn-links a{font-size:19px;padding:8px 8px 6px}#topnav .tn-links a .no{display:none}}
+@media(max-width:900px){#topnav{padding:0 24px;gap:12px}#topnav .tn-links a{font-size:17px;padding:8px 6px 6px}#topnav .tn-next{display:none}}
+@media(max-width:720px){
+ :root{--nav:54px}
+ #topnav{padding:0 16px;gap:10px}
+ #topnav .tn-home small{display:none}
+ #topnav .tn-home{font-size:24px}
+ #topnav .tn-links a{font-size:18px;padding:7px 8px 5px}
+ #topnav .tn-links a .no{display:none}
+ #topnav .tn-next{display:none}
+}
+@media print{#topnav{display:none!important}html.withnav .cover{padding-top:0}html.withnav .cover .menu{display:block}}
+</style>
 </head>
 <body>
 <div id="bar"></div>
+<nav id="topnav" aria-label="Sections"></nav>
 <div id="search" role="search"><span class="sl">Search</span><input id="q" type="search" placeholder="Keyword or year — e.g. Baekje, jogakbo, 2018" autocomplete="off"><button type="button" id="sClear">Close · Esc</button></div>
 
 <header class="cover" id="top">
@@ -537,20 +573,20 @@ course: AI-Based Digital Design
 year: 2026
 students: Kim Seojin · 1st Year
 video: https://youtu.be/urn-oCR53RE
-note: Fashion film · Outstanding Final Project, AI-Based Digital Design (2026-2)
+note: Fashion film · Final Project, AI-Based Digital Design (2026-2)
 
 title: RE:NOTE
 course: AI-Based Digital Design
 year: 2026
 students: Park Ju Eun · 1st Year
 video: https://youtu.be/y4VDL7CMSO8
-note: Fashion film · Outstanding Project 01: From Object to Fashion Form, AI-Based Digital Design (2026-2)
+note: Fashion film · Final Project, AI-Based Digital Design (2026-2)
 </script>
 <div id="overview" role="dialog" aria-label="Index"><h3>Index<small><button type="button" id="ovClose">Close · Esc</button></small></h3><div class="og"><div class="oi"><button type="button" class="main" data-i="0"><span class="no">01</span>Education</button></div><div class="oi"><button type="button" class="main" data-i="1"><span class="no">02</span>Professional Experience</button></div><div class="oi"><button type="button" class="main" data-i="2"><span class="no">03</span>Research</button></div><div class="oi"><button type="button" class="main" data-i="3"><span class="no">04</span>Exhibitions &amp; Projects</button></div><div class="oi"><button type="button" class="main" data-i="4"><span class="no">05</span>Courses Taught</button></div><div class="oi" id="oi-works"><button type="button" class="main" data-i="5"><span class="no">06</span>Student Works</button></div></div></div>
 <script>
 (function(){
  var d=document,root=d.documentElement;
- root.classList.add('js');
+ root.classList.add('js');root.classList.add('withnav');
  var cover=d.getElementById('top');
  var secs=[].slice.call(d.querySelectorAll('.sec'));
  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -680,16 +716,49 @@ note: Fashion film · Outstanding Project 01: From Object to Fashion Form, AI-Ba
    var h=root.scrollHeight-window.innerHeight;bar.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
    var line=window.scrollY+window.innerHeight*0.35,c=-1;
    for(var i=0;i<secs.length;i++){if(secs[i].offsetTop<=line)c=i;}
-   if(c!==cur){cur=c;ov.forEach(function(b,i){b.classList.toggle('cur',i===c);});}
+   if(c!==cur){cur=c;ov.forEach(function(b,i){b.classList.toggle('cur',i===c);});navCur(c);}
  }
  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
  window.addEventListener('resize',update);update();
 
+ // ---- menu band ----
+ var SHORT={'cv-education':'Education','cv-experience':'Experience','cv-research':'Research','cv-exhibitions':'Exhibitions','cv-courses':'Courses','cv-works':'Student Works'};
+ var tn=d.getElementById('topnav');
+ function navH(){return tn?tn.offsetHeight:0;}
+ function slug(id){return id==='cv-works'?'student-works':id.replace(/^cv-/,'');}
+ function unslug(h){return h==='student-works'?'cv-works':'cv-'+h;}
+ function buildNav(){
+   if(!tn)return;
+   var h='<a class="tn-home" href="#top">Kim <em>Sohee</em><small>DIMA · Fashion Styling</small></a><div class="tn-links">';
+   secs.forEach(function(s,i){h+='<a href="#'+slug(s.id)+'" data-i="'+i+'"><span class="no">'+('0'+(i+1)).slice(-2)+'</span>'+(SHORT[s.id]||s.dataset.title||'')+'</a>';});
+   h+='</div><button type="button" class="tn-next" title="Next section (→)">Next →</button>';
+   tn.innerHTML=h;
+   tn.querySelector('.tn-home').addEventListener('click',function(e){e.preventDefault();go(-1);});
+   tn.querySelectorAll('.tn-links a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(+a.dataset.i);});});
+   tn.querySelector('.tn-next').addEventListener('click',function(){go(cur+1);});
+   navCur(cur);
+ }
+ function navCur(i){
+   if(!tn)return;
+   var ca=null;tn.querySelectorAll('.tn-links a').forEach(function(a){var on=+a.dataset.i===i;a.classList.toggle('cur',on);if(on)ca=a;});
+   if(ca){var L=tn.querySelector('.tn-links');L.scrollLeft=Math.max(0,ca.offsetLeft-(L.clientWidth-ca.offsetWidth)/2);}
+   var nx=tn.querySelector('.tn-next');if(nx)nx.style.visibility=i>=secs.length-1?'hidden':'';
+ }
+ function setHash(i){var url=i<0?location.pathname+location.search:'#'+slug(secs[i].id);if(location.hash!==(i<0?'':'#'+slug(secs[i].id)))history.replaceState(null,'',url);}
+ function route(h){
+   h=(h||'').replace(/^#/,'');if(!h||h==='top'){return;}
+   var el=d.getElementById(unslug(h))||d.getElementById(h);if(!el)return;
+   var sec=el.classList.contains('sec')?el:el.closest('.sec');
+   if(el===sec){var i=secs.indexOf(sec);if(i>=0)go(i,true);}else{goA(el.id);}
+ }
+ window.addEventListener('hashchange',function(){route(location.hash);});
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
+
  // navigation
- function go(i){i=Math.max(-1,Math.min(secs.length-1,i));var el=i<0?cover:secs[i];window.scrollTo({top:el.offsetTop,behavior:reduce?'auto':'smooth'});}
+ function go(i,instant){i=Math.max(-1,Math.min(secs.length-1,i));var el=i<0?cover:secs[i];var y=i<0?0:el.offsetTop-navH();window.scrollTo({top:Math.max(0,y),behavior:(reduce||instant)?'auto':'smooth'});setHash(i);}
  var grid=d.getElementById('overview');
  function toggleGrid(on){if(on===undefined)on=!grid.classList.contains('on');grid.classList.toggle('on',on);if(on){closeSearch(false);var b=grid.querySelector('.oi.cur .main')||grid.querySelector('.oi .main');if(b)b.focus();}}
- function goA(id){var el=d.getElementById(id);if(!el)return;var band=el.closest('.sec').querySelector('.band');var y=el.getBoundingClientRect().top+window.scrollY-((band?band.offsetHeight:92)+18);window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});}
+ function goA(id){var el=d.getElementById(id);if(!el)return;var band=el.closest('.sec').querySelector('.band');var y=el.getBoundingClientRect().top+window.scrollY-((band?band.offsetHeight:92)+navH()+18);window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});}
  d.querySelectorAll('#overview .main').forEach(function(b){b.addEventListener('click',function(){toggleGrid(false);go(+b.dataset.i);});});
  d.querySelectorAll('#overview [data-a]').forEach(function(b){b.addEventListener('click',function(){toggleGrid(false);goA(b.dataset.a);});});
  d.querySelectorAll('.menu a.m').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go(+a.dataset.i);});});
@@ -753,7 +822,7 @@ note: Fashion film · Outstanding Project 01: From Object to Fashion Form, AI-Ba
      sec.hidden=!show;
      var mi=d.getElementById('mi-works'),oi=d.getElementById('oi-works');
      if(mi)mi.style.display=show?'':'none';if(oi)oi.style.display=show?'':'none';
-     secs=[].slice.call(d.querySelectorAll('.sec')).filter(function(x){return !x.hidden;});
+     secs=[].slice.call(d.querySelectorAll('.sec')).filter(function(x){return !x.hidden;});buildNav();
      d.querySelectorAll('.sec').forEach(function(x,i){var pg=x.querySelector('.pg');if(pg)pg.textContent=('0'+(i+1)).slice(-2)+' / '+('0'+secs.length).slice(-2);});
      list.forEach(function(w,i){
        var sr=src(w.video),poster=w.poster||sr.thumb||'';
@@ -805,6 +874,7 @@ note: Fashion film · Outstanding Project 01: From Object to Fashion Form, AI-Ba
    else if(k==='End'){e.preventDefault();go(secs.length-1);}
    else if(k==='f'||k==='F'){e.preventDefault();fullscreen();}
  });
+ buildNav();if(location.hash){route(location.hash);window.addEventListener('load',function(){route(location.hash);});}
 })();
 </script>
 
