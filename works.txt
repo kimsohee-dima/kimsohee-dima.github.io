@@ -18,11 +18,11 @@ course: AI-Based Digital Design
 year: 2026
 students: Kim Seojin · 1st Year
 video: https://youtu.be/urn-oCR53RE
-note: Fashion film · Outstanding Final Project, AI-Based Digital Design (2026-2)
+note: Fashion film · Final Project, AI-Based Digital Design (2026-2)
 
 title: RE:NOTE
 course: AI-Based Digital Design
 year: 2026
 students: Park Ju Eun · 1st Year
 video: https://youtu.be/y4VDL7CMSO8
-note: Fashion film · Outstanding Project 01: From Object to Fashion Form, AI-Based Digital Design (2026-2)
+note: Fashion film · Final Project, AI-Based Digital Design (2026-2)
